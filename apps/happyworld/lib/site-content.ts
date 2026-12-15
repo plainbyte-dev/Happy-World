@@ -17,6 +17,8 @@ export interface TripsCategory {
   description: string;
   href: string;
   image: string;
+  metaTitle?: string;
+  metaDescription?: string;
   destinations: Destination[];
 }
 

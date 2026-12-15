@@ -119,6 +119,9 @@ const pokharaPackage: PackageInput = {
   ],
   heroVideo: '',
   notice: '',
+  metaTitle: '',
+  metaDescription: '',
+  metaKeywords: '',
 };
 
 const chitwanPackage: PackageInput = {
@@ -200,6 +203,9 @@ const chitwanPackage: PackageInput = {
   ],
   heroVideo: '',
   notice: '',
+  metaTitle: '',
+  metaDescription: '',
+  metaKeywords: '',
 };
 
 const kathmanduLumbiniPackage: PackageInput = {
@@ -332,6 +338,9 @@ const kathmanduLumbiniPackage: PackageInput = {
   ],
   heroVideo: '',
   notice: '',
+  metaTitle: '',
+  metaDescription: '',
+  metaKeywords: '',
 };
 
 const samplePackages = [pokharaPackage, chitwanPackage, kathmanduLumbiniPackage];

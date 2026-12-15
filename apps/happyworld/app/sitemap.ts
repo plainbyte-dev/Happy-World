@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getSiteContent } from "@/lib/site-content";
 import { getAllPackageSlugs } from "@/lib/packages";
+import { getAllDestinationSlugs } from "@/lib/destinations";
 
 const SITE_URL = "https://www.happyworldtt.com";
 
@@ -29,5 +30,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...packageRoutes];
+  const destinationSlugs = await getAllDestinationSlugs();
+  const destinationRoutes: MetadataRoute.Sitemap = destinationSlugs.map((slug) => ({
+    url: `${SITE_URL}/destinations/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: 0.5,
+  }));
+
+  return [...staticRoutes, ...categoryRoutes, ...packageRoutes, ...destinationRoutes];
 }

@@ -6,6 +6,8 @@ import SiteChrome from '@/components/site-chrome';
 import { getSiteContent } from '@/lib/site-content';
 import { getPackagesByCategory } from '@/lib/packages';
 
+const SITE_URL = 'https://www.happyworldtt.com';
+
 export async function generateStaticParams() {
   const { tripsMenu } = await getSiteContent();
   return tripsMenu.map((category) => ({ category: category.key }));
@@ -16,10 +18,27 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { tripsMenu } = await getSiteContent();
   const category = tripsMenu.find((c) => c.key === categoryKey);
   if (!category) return {};
+
+  const title = category.metaTitle || `${category.label} — Nepal Travel Packages`;
+  const description = category.metaDescription || category.description;
+
   return {
-    title: `${category.label} — Nepal Travel Packages`,
-    description: category.description,
+    title: { absolute: title },
+    description,
     alternates: { canonical: `/tour-types/${categoryKey}` },
+    openGraph: {
+      title,
+      description,
+      url: `/tour-types/${categoryKey}`,
+      type: 'website',
+      images: [{ url: category.image, alt: category.label }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [category.image],
+    },
   };
 }
 
@@ -31,8 +50,25 @@ async function TourTypePage({ params }: { params: Promise<{ category: string }> 
 
   const packages = await getPackagesByCategory(category.key);
 
+  const collectionJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: category.metaTitle || `${category.label} — Nepal Travel Packages`,
+    description: category.metaDescription || category.description,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: packages.map((pkg, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: `${SITE_URL}/packages/${pkg.slug}`,
+        name: pkg.name,
+      })),
+    },
+  };
+
   return (
     <SiteChrome>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }} />
     <main className="site-noise overflow-hidden bg-white text-[#1a2650]">
       {/* Hero */}
       <section className="relative min-h-[60vh] flex flex-col justify-end overflow-hidden bg-white">

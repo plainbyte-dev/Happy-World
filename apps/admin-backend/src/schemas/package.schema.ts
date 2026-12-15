@@ -127,6 +127,9 @@ export const packageInputSchema = z
     costExcludes: z.array(z.string().min(1)).default([]),
     heroVideo: z.string().default(''),
     notice: z.string().trim().max(300, 'Notice must be at most 300 characters').default(''),
+    metaTitle: z.string().trim().max(70, 'Meta title must be at most 70 characters').default(''),
+    metaDescription: z.string().trim().max(160, 'Meta description must be at most 160 characters').default(''),
+    metaKeywords: z.string().trim().max(255, 'Meta keywords must be at most 255 characters').default(''),
     guide: optionalGuideSchema,
     faqs: z.array(faqSchema).default([]),
   })

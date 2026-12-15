@@ -67,6 +67,25 @@ export function TripsCategoryCard({ control, register, errors, categoryIndex, ca
       </div>
 
       <div className="mt-6 border-t border-slate-100 pt-4">
+        <p className="mb-3 text-sm font-medium text-slate-800">SEO (optional)</p>
+        <p className="mb-3 text-xs text-slate-500">
+          Controls how this category&apos;s page appears in Google search results. Leave blank to fall back to the Label/Description above.
+        </p>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className={labelClass}>Meta title</label>
+            <input className={inputClass} maxLength={70} {...register(`value.${categoryIndex}.metaTitle`)} />
+            <FieldError message={categoryErrors?.metaTitle?.message} />
+          </div>
+          <div>
+            <label className={labelClass}>Meta description</label>
+            <textarea rows={2} className={inputClass} maxLength={160} {...register(`value.${categoryIndex}.metaDescription`)} />
+            <FieldError message={categoryErrors?.metaDescription?.message} />
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-6 border-t border-slate-100 pt-4">
         <p className="mb-3 text-sm font-medium text-slate-800">Destinations</p>
         <div className="space-y-3">
           {fields.map((field, destIndex) => {

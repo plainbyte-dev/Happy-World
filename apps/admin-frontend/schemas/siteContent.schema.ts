@@ -21,6 +21,8 @@ const tripsCategorySchema = z.object({
   // route matches on `key` and a drifted href silently 404s every link to it.
   href: z.string().min(1, 'Link is required'),
   image: z.string().min(1, 'Image is required'),
+  metaTitle: z.string().trim().max(70, 'Meta title must be at most 70 characters').default(''),
+  metaDescription: z.string().trim().max(160, 'Meta description must be at most 160 characters').default(''),
   destinations: z.array(destinationSchema).default([]),
 });
 

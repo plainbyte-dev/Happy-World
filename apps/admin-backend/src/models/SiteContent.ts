@@ -34,6 +34,8 @@ const tripsCategorySchema = new Schema(
     description: { type: String, required: true },
     href: { type: String, required: true },
     image: { type: String, required: true },
+    metaTitle: { type: String, default: '' },
+    metaDescription: { type: String, default: '' },
     destinations: { type: [destinationSchema], default: [] },
   },
   { _id: false },

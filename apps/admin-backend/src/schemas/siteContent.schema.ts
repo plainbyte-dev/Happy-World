@@ -19,6 +19,8 @@ const tripsCategorySchema = z
     description: z.string().min(1),
     href: z.string().min(1),
     image: z.string().min(1),
+    metaTitle: z.string().trim().max(70, 'Meta title must be at most 70 characters').default(''),
+    metaDescription: z.string().trim().max(160, 'Meta description must be at most 160 characters').default(''),
     destinations: z.array(destinationSchema).default([]),
   })
   // href must always point at this category's own /tour-types/[category] route — the

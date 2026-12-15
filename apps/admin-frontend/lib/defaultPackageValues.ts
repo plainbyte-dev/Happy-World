@@ -41,6 +41,9 @@ export function defaultPackageValues(): PackageInput {
     costExcludes: [],
     heroVideo: '',
     notice: '',
+    metaTitle: '',
+    metaDescription: '',
+    metaKeywords: '',
     guide: undefined,
     faqs: [],
   };

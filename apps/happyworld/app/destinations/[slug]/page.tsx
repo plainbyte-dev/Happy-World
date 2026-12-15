@@ -2,27 +2,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import SiteChrome from '@/components/site-chrome';
-import { getPackagesByDestination, slugify } from '@/lib/packages';
-
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'https://happy-world-admin-backend-neon.vercel.app';
-
-type ApiDestination = { _id: string; name: string; description?: string };
-
-async function fetchDestinations(): Promise<ApiDestination[]> {
-  try {
-    const res = await fetch(`${API_BASE}/api/destinations`, { next: { revalidate: 300 } });
-    if (!res.ok) return [];
-    const json = (await res.json()) as { success: boolean; data?: ApiDestination[] };
-    return json.success && Array.isArray(json.data) ? json.data : [];
-  } catch {
-    return [];
-  }
-}
-
-async function findDestinationBySlug(slug: string): Promise<ApiDestination | undefined> {
-  const destinations = await fetchDestinations();
-  return destinations.find((d) => slugify(d.name) === slug);
-}
+import { getPackagesByDestination } from '@/lib/packages';
+import { findDestinationBySlug } from '@/lib/destinations';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

@@ -62,6 +62,9 @@ export type PackageDetail = {
   costExcludes: string[];
   heroVideo?: string;
   notice?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeywords?: string;
   gallery: GalleryImage[];
   guide?: GuideProfile;
   faqs: FaqItem[];
@@ -134,6 +137,9 @@ type ApiPackage = {
   costExcludes?: string[];
   heroVideo?: string;
   notice?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeywords?: string;
   guide?: ApiGuide;
   faqs?: ApiFaq[];
 };
@@ -287,6 +293,9 @@ function generateDetailFromApi(pkg: ApiPackage, tripsMenu: SiteContent['tripsMen
     costExcludes: (pkg.costExcludes ?? []).filter(Boolean),
     heroVideo: pkg.heroVideo?.trim() || undefined,
     notice: pkg.notice?.trim() || undefined,
+    metaTitle: pkg.metaTitle?.trim() || undefined,
+    metaDescription: pkg.metaDescription?.trim() || undefined,
+    metaKeywords: pkg.metaKeywords?.trim() || undefined,
     gallery: galleryForApiPackage(pkg, flat, heroImage),
     guide: pkg.guide ? { name: pkg.guide.name, photo: resolveApiImage(pkg.guide.photo), bio: pkg.guide.bio } : undefined,
     faqs: pkg.faqs ?? [],
